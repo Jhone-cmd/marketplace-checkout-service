@@ -1,0 +1,21 @@
+services:
+  postgres:
+    container_name: checkout-db
+    image: bitnami/postgresql:latest
+    ports:
+      - "5433:5432"
+    environment:
+      POSTGRES_USER: docker
+      POSTGRES_PASSWORD: docker
+      POSTGRES_DB: checkout_db
+    volumes:
+      - checkout_db_data:/bitnami/postgresql
+    networks:
+      - checkout-network
+
+volumes:
+  checkout_db_data:
+
+networks:
+  checkout-network:
+    driver: bridge
