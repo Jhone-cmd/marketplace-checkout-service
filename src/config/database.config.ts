@@ -15,5 +15,5 @@ export const getDatabaseConfig = (configService: ConfigService): TypeOrmModuleOp
     database: configService.get<string>('DB_DATABASE', 'checkout_db'),
     entities: [join(__dirname, '/../**/*.entity{.ts,js}')],
     synchronize: configService.get<string>('NODE_ENV') !== 'production',
-    logging: configService.get<string>('NODE_ENV') === 'development',
+    logging: ['error', 'warn'],
 });
