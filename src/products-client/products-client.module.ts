@@ -1,0 +1,17 @@
+import { HttpModule } from '@nestjs/axios';
+import { Module } from '@nestjs/common';
+import { ConfigModule, ConfigService } from '@nestjs/config';
+
+@Module({
+    imports: [
+        HttpModule.registerAsync({
+            imports: [ConfigModule],
+            inject: [ConfigService],
+            useFactory: (configService: ConfigService) => ({
+                baseURL: configService.getOrThrow<string>('PRODUCTS_SERVICE_URL'),
+                timeout: 5000,
+            }),
+        }),
+    ],
+})
+export class ProductsClientModule { }
