@@ -18,7 +18,8 @@ import { ProductsClientModule } from './products-client/products-client.module.j
       useFactory: (configService: ConfigService) => getDatabaseConfig(configService),
     }),
     EventsModule,
-    ProductsClientModule],
+    ProductsClientModule,
+  ],
   controllers: [AppController],
   providers: [AppService],
 })
