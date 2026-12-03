@@ -5,7 +5,8 @@ import {
   CreateDateColumn,
   UpdateDateColumn,
 } from 'typeorm';
-import { OrderStatus } from '../enums/order-status.enum';
+import { OrderStatus } from '../enums/order-status.enum.js';
+
 
 @Entity()
 export class Order {
