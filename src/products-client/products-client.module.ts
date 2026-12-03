@@ -1,6 +1,7 @@
 import { HttpModule } from '@nestjs/axios';
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
+import { ProductsClientService } from './products-client.service.js';
 
 @Module({
     imports: [
@@ -13,5 +14,6 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
             }),
         }),
     ],
+    providers: [ProductsClientService],
 })
 export class ProductsClientModule { }
