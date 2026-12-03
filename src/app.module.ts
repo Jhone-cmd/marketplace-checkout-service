@@ -6,6 +6,7 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { getDatabaseConfig } from './config/database.config.js';
 import { ProductsClientModule } from './products-client/products-client.module.js';
+import { OrderModule } from './orders/order.module.js';
 
 @Module({
   imports: [
@@ -19,6 +20,7 @@ import { ProductsClientModule } from './products-client/products-client.module.j
     }),
     EventsModule,
     ProductsClientModule,
+    OrderModule,
   ],
   controllers: [AppController],
   providers: [AppService],
