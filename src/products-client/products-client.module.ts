@@ -15,5 +15,6 @@ import { ProductsClientService } from './products-client.service.js';
         }),
     ],
     providers: [ProductsClientService],
+    exports: [ProductsClientService],
 })
 export class ProductsClientModule { }

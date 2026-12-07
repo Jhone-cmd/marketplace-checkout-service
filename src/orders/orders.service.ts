@@ -10,6 +10,7 @@ import { PaymentQueueService } from '../events/payment-queue/payment-queue.servi
 import { Order } from './entities/order.entity.js';
 import { OrderStatus } from './enums/order-status.enum.js';
 import { CheckoutDto } from '../cart/dto/checkout.dto.js';
+import { CartService } from '../cart/cart.service.js';
 
 
 @Injectable()
@@ -19,7 +20,7 @@ export class OrdersService {
         private readonly orderRepository: Repository<Order>,
         private readonly cartService: CartService,
         private readonly paymentQueueService: PaymentQueueService,
-        private readonly metricsService: MetricsService,
+        // private readonly metricsService: MetricsService,
     ) { }
 
     async checkout(userId: string, dto: CheckoutDto): Promise<Order> {
@@ -39,7 +40,7 @@ export class OrdersService {
 
         const savedOrder = await this.orderRepository.save(order);
 
-        this.metricsService.ordersCreatedTotal.inc();
+        // this.metricsService.ordersCreatedTotal.inc();
 
         await this.cartService.completeCart(cart.id);
 

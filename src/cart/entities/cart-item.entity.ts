@@ -5,6 +5,7 @@ import {
   ManyToOne,
   JoinColumn,
   CreateDateColumn,
+  type Relation,
 } from 'typeorm';
 import { Cart } from './cart.entity.js';
 
@@ -15,7 +16,7 @@ export class CartItem {
 
   @ManyToOne(() => Cart, (cart) => cart.items, { onDelete: 'CASCADE' })
   @JoinColumn({ name: 'cartId' })
-  cart: Cart;
+  cart: Relation<Cart>;
 
   @Column({ type: 'uuid' })
   cartId: string;
