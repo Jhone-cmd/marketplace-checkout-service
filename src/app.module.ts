@@ -8,6 +8,7 @@ import { getDatabaseConfig } from './config/database.config.js';
 import { ProductsClientModule } from './products-client/products-client.module.js';
 import { OrderModule } from './orders/order.module.js';
 import { CartModule } from './cart/cart.module.js';
+import { AuthModule } from './auth/auth.module.js';
 
 @Module({
   imports: [
@@ -23,6 +24,7 @@ import { CartModule } from './cart/cart.module.js';
     ProductsClientModule,
     OrderModule,
     CartModule,
+    AuthModule,
   ],
   controllers: [AppController],
   providers: [AppService],
