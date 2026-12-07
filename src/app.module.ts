@@ -7,6 +7,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { getDatabaseConfig } from './config/database.config.js';
 import { ProductsClientModule } from './products-client/products-client.module.js';
 import { OrderModule } from './orders/order.module.js';
+import { CartModule } from './cart/cart.module.js';
 
 @Module({
   imports: [
@@ -21,6 +22,7 @@ import { OrderModule } from './orders/order.module.js';
     EventsModule,
     ProductsClientModule,
     OrderModule,
+    CartModule,
   ],
   controllers: [AppController],
   providers: [AppService],

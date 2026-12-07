@@ -6,6 +6,8 @@ import { PaymentQueueService } from '../events/payment-queue/payment-queue.servi
 import { Order } from './entities/order.entity.js';
 import { OrderStatus } from './enums/order-status.enum.js';
 import { OrdersService } from './orders.service.js';
+import { CartItem } from '../cart/entities/cart-item.entity.js';
+import { Cart } from '../cart/entities/cart.entity.js';
 
 
 describe('OrdersService', () => {

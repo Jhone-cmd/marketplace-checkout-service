@@ -9,6 +9,7 @@ import {
 } from '@nestjs/common';
 import { Order } from './entities/order.entity.js';
 import { OrdersService } from './orders.service.js';
+import { CheckoutDto } from '../cart/dto/checkout.dto.js';
 
 
 interface AuthenticatedRequest {

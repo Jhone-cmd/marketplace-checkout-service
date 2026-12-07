@@ -9,6 +9,7 @@ import { PaymentOrderMessage } from '../events/payment-queue.interface.js';
 import { PaymentQueueService } from '../events/payment-queue/payment-queue.service.js';
 import { Order } from './entities/order.entity.js';
 import { OrderStatus } from './enums/order-status.enum.js';
+import { CheckoutDto } from '../cart/dto/checkout.dto.js';
 
 
 @Injectable()
