@@ -30,7 +30,7 @@ export class CartService {
 
         let cart = await this.cartRepository.findOne({
             where: { userId, status: CartStatus.ACTIVE },
-            relations: ['items'],
+            relations: { items: true },
         });
 
         if (!cart) {
@@ -43,7 +43,8 @@ export class CartService {
             cart = await this.cartRepository.save(cart);
         }
 
-        const existingItem = cart.items.find(
+        const items = cart.items ?? [];
+        const existingItem = items.find(
             (item) => item.productId === dto.productId,
         );
 
@@ -71,7 +72,7 @@ export class CartService {
     async getCart(userId: string): Promise<Cart | { items: []; total: number }> {
         const cart = await this.cartRepository.findOne({
             where: { userId, status: CartStatus.ACTIVE },
-            relations: ['items'],
+            relations: { items: true },
         });
 
         if (!cart) {
@@ -84,14 +85,15 @@ export class CartService {
     async removeItem(userId: string, itemId: string): Promise<Cart> {
         const cart = await this.cartRepository.findOne({
             where: { userId, status: CartStatus.ACTIVE },
-            relations: ['items'],
+            relations: { items: true },
         });
 
         if (!cart) {
             throw new NotFoundException('Carrinho não encontrado');
         }
 
-        const item = cart.items.find((i) => i.id === itemId);
+        const items = cart.items ?? [];
+        const item = items.find((i) => i.id === itemId);
 
         if (!item) {
             throw new NotFoundException('Item não encontrado no carrinho');
@@ -109,14 +111,15 @@ export class CartService {
     async getActiveCartWithItems(userId: string): Promise<Cart | null> {
         const cart = await this.cartRepository.findOne({
             where: { userId, status: CartStatus.ACTIVE },
-            relations: ['items'],
+            relations: { items: true },
         });
 
         if (!cart) {
             return null;
         }
 
-        const total = cart.items.reduce(
+        const items = cart.items ?? [];
+        const total = items.reduce(
             (sum, item) => sum + Number(item.subtotal),
             0,
         );
