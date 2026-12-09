@@ -9,7 +9,7 @@
 
 ## 1. Contexto
 
-O `checkout-service` (porta 3003) possui o scaffold NestJS funcional com PostgreSQL (porta 5436), TypeORM configurado e integração com RabbitMQ via `EventsModule`/`PaymentQueueService`. Porém, o serviço apresenta duas lacunas críticas:
+O `checkout-service` (porta 3003) possui o scaffold NestJS funcional com PostgreSQL (porta 5433), TypeORM configurado e integração com RabbitMQ via `EventsModule`/`PaymentQueueService`. Porém, o serviço apresenta duas lacunas críticas:
 
 1. **Sem entidades de domínio** — O TypeORM está configurado com autoload de entidades (`**/*.entity{.ts,.js}`), mas nenhuma entidade existe. O banco `checkout_db` não possui tabelas.
 2. **Sem autenticação JWT** — As dependências `@nestjs/jwt`, `@nestjs/passport`, `passport` e `passport-jwt` já estão no `package.json`, mas nenhum módulo de autenticação foi implementado. Qualquer rota está acessível sem token.
@@ -17,7 +17,7 @@ O `checkout-service` (porta 3003) possui o scaffold NestJS funcional com Postgre
 ### Referências do ecossistema
 
 - O `users-service` (porta 3000) é a autoridade de autenticação e gera tokens JWT com payload `{ sub: UUID, email: string, role: "seller"|"buyer" }`, assinados com `JWT_SECRET` e expiração de 24h.
-- O `products-service` (porta 3001) já implementou a validação JWT seguindo o padrão: `AuthModule` com `JwtStrategy`, `JwtAuthGuard` global via `APP_GUARD`, e decorator `@Public()` para rotas abertas.
+- O `products-service` (porta 3002) já implementou a validação JWT seguindo o padrão: `AuthModule` com `JwtStrategy`, `JwtAuthGuard` global via `APP_GUARD`, e decorator `@Public()` para rotas abertas.
 - O `checkout-service` já possui `JWT_SECRET` configurado no `.env` com o mesmo valor dos demais serviços.
 
 ---

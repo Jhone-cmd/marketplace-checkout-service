@@ -25,7 +25,7 @@ Porém, o `CartModule` registra apenas as entidades — não possui controller, 
 
 ### Referências do ecossistema
 
-- O `products-service` (porta 3001) expõe `GET /products/:id` como rota pública (sem autenticação), retornando a entidade completa do produto: `id`, `name`, `description`, `price`, `stock`, `sellerId`, `isActive`, `createdAt`, `updatedAt`. Se o produto não existir, retorna `404 Not Found`.
+- O `products-service` (porta 3002) expõe `GET /products/:id` como rota pública (sem autenticação), retornando a entidade completa do produto: `id`, `name`, `description`, `price`, `stock`, `sellerId`, `isActive`, `createdAt`, `updatedAt`. Se o produto não existir, retorna `404 Not Found`.
 - O endpoint **não** filtra por `isActive` — retorna qualquer produto pelo ID, incluindo inativos. A validação de produto ativo é responsabilidade do consumidor.
 
 ---
