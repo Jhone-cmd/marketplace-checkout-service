@@ -9,6 +9,7 @@ import { ProductsClientModule } from './products-client/products-client.module.j
 import { OrderModule } from './orders/order.module.js';
 import { CartModule } from './cart/cart.module.js';
 import { AuthModule } from './auth/auth.module.js';
+import { HealthModule } from './health/health.module.js';
 
 @Module({
   imports: [
@@ -24,6 +25,7 @@ import { AuthModule } from './auth/auth.module.js';
     OrderModule,
     CartModule,
     AuthModule,
+    HealthModule,
   ],
   controllers: [AppController],
   providers: [AppService],
