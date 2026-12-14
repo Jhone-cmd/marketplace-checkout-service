@@ -1,27 +1,28 @@
-import { Injectable } from '@nestjs/common';
+import { Controller, Get } from '@nestjs/common';
 import {
-    HealthIndicatorService,
-    type HealthIndicatorResult,
+    HealthCheck,
+    HealthCheckService,
+    TypeOrmHealthIndicator,
 } from '@nestjs/terminus';
-import { RabbitmqService } from '../events/rabbitmq/rabbitmq.service.js';
+import { Public } from '../auth/decorators/public.decorator.js';
+import { RabbitMQHealthIndicator } from './rabbitmq.health-indicator.js';
 
-@Injectable()
-export class RabbitMQHealthIndicator {
+
+@Controller('health')
+export class HealthController {
     constructor(
-        private readonly rabbitmqService: RabbitmqService,
-        private readonly healthIndicatorService: HealthIndicatorService,
+        private health: HealthCheckService,
+        private db: TypeOrmHealthIndicator,
+        private rabbitmq: RabbitMQHealthIndicator,
     ) { }
 
-    isHealthy(key: string): HealthIndicatorResult {
-        const connection = this.rabbitmqService.getConnection();
-        const channel = this.rabbitmqService.getChannel();
-
-        const indicator = this.healthIndicatorService.check(key);
-
-        if (connection && channel) {
-            return indicator.up();
-        }
-
-        return indicator.down({ message: 'RabbitMQ check failed' });
+    @Public()
+    @Get()
+    @HealthCheck()
+    check() {
+        return this.health.check([
+            () => this.db.pingCheck('database'),
+            () => this.rabbitmq.isHealthy('rabbitmq'),
+        ]);
     }
 }

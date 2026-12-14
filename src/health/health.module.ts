@@ -1,8 +1,8 @@
 import { Module } from '@nestjs/common';
-import { HealthController } from './health.controller.js';
 import { TerminusModule } from '@nestjs/terminus';
 import { EventsModule } from '../events/events.module.js';
 import { RabbitMQHealthIndicator } from './rabbitmq.health-indicator.js';
+import { HealthController } from './health.controller.js';
 
 @Module({
   imports: [TerminusModule, EventsModule],
