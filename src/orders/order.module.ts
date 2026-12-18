@@ -11,5 +11,6 @@ import { PaymentResultConsumerService } from './payment-result-consumer/payment-
     imports: [TypeOrmModule.forFeature([Order]), CartModule, EventsModule],
     providers: [OrdersService, PaymentResultConsumerService],
     controllers: [OrdersController],
+    exports: [OrdersService, PaymentResultConsumerService],
 })
 export class OrderModule { }

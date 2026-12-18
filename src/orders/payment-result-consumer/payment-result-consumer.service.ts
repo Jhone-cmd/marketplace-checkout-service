@@ -7,6 +7,7 @@ import {
 import { RabbitmqService } from '../../events/rabbitmq/rabbitmq.service.js';
 import { OrderStatus } from '../enums/order-status.enum.js';
 import { OrdersService } from '../orders.service.js';
+import { PaymentResultMessage } from '../../events/payment-result.interface.js';
 
 
 @Injectable()
