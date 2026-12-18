@@ -5,10 +5,11 @@ import { OrdersService } from './orders.service.js';
 import { OrdersController } from './orders.controller.js';
 import { EventsModule } from '../events/events.module.js';
 import { CartModule } from '../cart/cart.module.js';
+import { PaymentResultConsumerService } from './payment-result-consumer/payment-result-consumer.service.js';
 
 @Module({
     imports: [TypeOrmModule.forFeature([Order]), CartModule, EventsModule],
-    providers: [OrdersService],
+    providers: [OrdersService, PaymentResultConsumerService],
     controllers: [OrdersController],
 })
 export class OrderModule { }
